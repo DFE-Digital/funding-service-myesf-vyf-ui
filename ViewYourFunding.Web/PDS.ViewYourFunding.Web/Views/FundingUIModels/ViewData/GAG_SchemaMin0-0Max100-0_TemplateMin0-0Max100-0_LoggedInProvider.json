@@ -5241,6 +5241,72 @@
                                 },
                                 {
                                   "type": "Table/Row",
+                                  "visibilityCondition": "@IsPost2728=true",
+                                  "groups": [
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "School budget support grant 26",
+                                      "classname": "table-header-normal",
+                                      "useDefaultClasses": false
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "",
+                                      "classname": "govuk-table__cell govuk-table__header--numeric table-column-default",
+                                      "useDefaultClasses": false,
+                                      "groups": [
+                                        {
+                                          "type": "Symbols/Plus"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "selector": "$..calculations[?(@.templateCalculationId == 853)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      },
+                                      "classname": "govuk-table__cell govuk-table__cell--numeric",
+                                      "useDefaultClasses": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "Table/Row",
+                                  "visibilityCondition": "@IsPost2728=true",
+                                  "groups": [
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "Teachers’ pension employer contributions funding adjustment",
+                                      "classname": "table-header-normal",
+                                      "useDefaultClasses": false
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "",
+                                      "classname": "govuk-table__cell govuk-table__header--numeric table-column-default",
+                                      "useDefaultClasses": false,
+                                      "groups": [
+                                        {
+                                          "type": "Symbols/Plus"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "selector": "$..calculations[?(@.templateCalculationId == 854)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      },
+                                      "classname": "govuk-table__cell govuk-table__cell--numeric",
+                                      "useDefaultClasses": false
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "Table/Row",
                                   "visibilityCondition": "@IsPost2223=true&@IsPost2324=false",
                                   "groups": [
                                     {
@@ -5406,7 +5472,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2526=true",
+                                  "visibilityCondition": "@IsPost2526=true&@IsPost2728=false",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -5439,7 +5505,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2526=true",
+                                  "visibilityCondition": "@IsPost2526=true@IsPost2728=false",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -9056,6 +9122,10 @@
     {
       "name": "IsPost2526",
       "expression": "@year1>2025"
+    },
+    {
+      "name": "IsPost2728",
+      "expression": "@year1>2027"
     },
     {
       "name": "DistanceTaperUsedByLA",
