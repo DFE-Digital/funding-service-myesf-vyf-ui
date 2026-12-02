@@ -5241,7 +5241,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2728=true",
+                                  "visibilityCondition": "@IsPost2627=true",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -5274,7 +5274,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2728=true",
+                                  "visibilityCondition": "@IsPost2627=true",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -5472,7 +5472,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2526=true&@IsPost2728=false",
+                                  "visibilityCondition": "@IsPost2526=true&@IsPost2627=false",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -5505,7 +5505,7 @@
                                 },
                                 {
                                   "type": "Table/Row",
-                                  "visibilityCondition": "@IsPost2526=true@IsPost2728=false",
+                                  "visibilityCondition": "@IsPost2526=true@IsPost2627=false",
                                   "groups": [
                                     {
                                       "type": "Table/RowColumn",
@@ -9124,8 +9124,8 @@
       "expression": "@year1>2025"
     },
     {
-      "name": "IsPost2728",
-      "expression": "@year1>2027"
+      "name": "IsPost2627",
+      "expression": "@year1>2026"
     },
     {
       "name": "DistanceTaperUsedByLA",
