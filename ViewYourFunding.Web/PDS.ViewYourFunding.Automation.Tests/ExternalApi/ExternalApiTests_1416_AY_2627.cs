@@ -10,7 +10,7 @@ namespace PDS.ViewYourFunding.Automation.Tests.LoggedIn
     {
         private const string CurrentClassName = nameof(ExternalApiTests_1416_AY_2627);
         private const string GeneralLayoutId = "82dec9cd-8d91-40c8-bcbc-c4d3cda5c33b";
-        private const string GeneralSchema = "1416_SchemaMin0-0Max100-0_TemplateMin0-0Max100-0_LoggedInProvider_AY_2627.json";
+        private const string GeneralSchema = "1416_SchemaMin0-0Max100-0_TemplateMin0-0Max100-0_LoggedInProvider_AY_2526.json";
         private const string FundingStreamCode = "1416";
         private const string FundingPeriod = "AY-2627";
 

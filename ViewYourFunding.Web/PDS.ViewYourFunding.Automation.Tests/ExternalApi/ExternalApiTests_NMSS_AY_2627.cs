@@ -12,7 +12,7 @@ namespace PDS.ViewYourFunding.Automation.Tests.LoggedIn
         private const string LayoutId = "db8a83e2-a08c-4872-b25b-d551ef7b2956";
         private const string DefaultFundingPeriodCode = "AY-2627";
         private const string DefaultFundingStreamCode = "NMSS";
-        private const string Schema = "NMSS_SchemaMin0-0Max100-0_TemplateMin0-0Max100-0_LoggedInProvider_AY_2627.json";
+        private const string Schema = "NMSS_SchemaMin0-0Max100-0_TemplateMin0-0Max100-0_LoggedInProvider_AY_2526.json";
 
         [ClassInitialize]
         public static void InitalizeTest(TestContext testContext)
