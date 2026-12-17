@@ -5303,7 +5303,7 @@
               "groups": [
                 {
                   "type": "Conditional/Condition",
-                  "expression": "@OpeningYear=@year2",
+                  "expression": "(@OpeningMonth>3&@OpeningYear=@year2)|(@OpeningMonth<4&@OpeningYear=@year3)",
                   "groups": [
                     {
                       "type": "Conditional/TrueOutput",
@@ -5550,7 +5550,7 @@
     },
     {
       "name": "guidanceURL",
-      "expression": "@OpeningYear=@year2",
+      "expression": "(@OpeningMonth>3&@OpeningYear=@year2)|(@OpeningMonth<4&@OpeningYear=@year3)",
       "trueResponse": "@openingYearGuidanceUrl",
       "falseResponse": "@fundingYearGuidanceUrl"
     },
