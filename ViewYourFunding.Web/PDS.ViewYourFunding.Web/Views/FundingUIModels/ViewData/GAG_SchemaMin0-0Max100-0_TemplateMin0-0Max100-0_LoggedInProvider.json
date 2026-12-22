@@ -7873,6 +7873,1992 @@
           ]
         },
         {
+          "id": "send-inclusion",
+          "type": "Tabs/Tab",
+          "title": "Send inclusion",
+          "visibilityCondition": "@totalSENDInclusion>0&@IsPost2627=true&@InYearOpener=false",
+          "groups": [
+            {
+              "type": "Html/Div",
+              "classname": "grid-row",
+              "groups": [
+                {
+                  "type": "Html/Div",
+                  "classname": "block-header-total lede heading-large-tabs",
+                  "title": "Total send inclusion",
+                  "groups": [
+                    {
+                      "type": "Heading/FundingHeader",
+                      "enableVariance": true,
+                      "id": "css-block-total",
+                      "selector": "$..fundingLines[?(@.templateLineId == 758)].value",
+                      "datastyle": {
+                        "numberFormat": "GBCurrency"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-6",
+              "groups": [
+                {
+                  "id": "sendInlcusionBasicEntitlementTable",
+                  "type": "Table/Table",
+                  "title": "Basic entitlement",
+                  "visibilityCondition": "@basicEntitlementSENDInclusion>0",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:40%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Rate"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Weighting"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Pupils"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryPupilsBaicEntitlementSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 793)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 60)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 794)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 765)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@Keystage3SENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Key Stage 3"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 795)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 64)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 66)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 796)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 766)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@keystage4SENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Key Stage 4"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 797)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 69)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 70)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 798)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 767)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@basicEntitlementSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Total basic entitlement send inclusion factor"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 847)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..fundingLines[?(@.templateLineId == 759)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-6",
+              "groups": [
+                {
+                  "id": "sendInclusionschoolsDeprivationTable",
+                  "type": "Table/Table",
+                  "visibilityCondition": "@deprivationSENDInclusion>0",
+                  "title": "Deprivation",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:40%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Rate"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Weighting"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Pupils"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "type": "Table/Column",
+                          "useDefaultClasses": false
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandASENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band A (most deprived)"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 799)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 73)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 800)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 768)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandBSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band B"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 801)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 77)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 802)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 769)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandCSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band C"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 803)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 81)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 804)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 770)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandDSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band D"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 805)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 85)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 806)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 771)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandESENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band E"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 807)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 89)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 808)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 772)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryIDACIbandFSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary IDACI band F (least deprived)"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 809)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 93)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 810)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 773)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryfreeSchoolMealASENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary free school meals"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 811)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 121)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 812)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 774)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@primaryPupilsSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary pupils eligible for free school meals in past 6 years"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 813)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 125)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 814)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 775)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandASENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band A (most deprived)"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 815)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 97)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 816)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 776)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandBSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band B"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 817)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 101)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 818)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 777)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandCSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band C"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 819)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 105)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 820)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 778)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandDSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band D"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 821)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 109)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 822)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 779)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandESENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band E"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 823)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 113)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 824)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 780)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryIDACIbandFSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary IDACI band F (least deprived)"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 825)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 117)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 826)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 781)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryfreeSchoolMealASENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary free school meals"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 827)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 131)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 828)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 783)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@secondaryPupilsSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary pupils eligible for free school meals in past 6 years"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 829)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 136)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 830)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 784)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@deprivationSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Total deprivation send inclusion factor"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 848)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..fundingLines[?(@.templateLineId == 760)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-4",
+              "groups": [
+                {
+                  "id": "sendInclusionlowPriorityTable",
+                  "type": "Table/Table",
+                  "title": "Low prior attainment",
+                  "visibilityCondition": "@hastotalLPAforSENDInclusion=true",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:40%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Rate"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Weighting"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Pupils"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hasprimaryPupilLPASENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary pupils not achieving the expected levels of development",
+                              "classname": "table-header-normal"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 831)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 146)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 832)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 785)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hassecondaryPupilLPASENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary pupils not achieving the expected standards in KS2 tests"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 833)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 151)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 834)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 786)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hastotalLPAforSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Total low prior attainment send inclusion"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "title": ""
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "title": ""
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "title": ""
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 849)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..fundingLines[?(@.templateLineId == 761)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-6",
+              "groups": [
+                {
+                  "id": "sendInclusionEALTable",
+                  "type": "Table/Table",
+                  "title": "English as an additional language",
+                  "visibilityCondition": "@hasTotalEALSENDInclusion=true",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:40%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Rate"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Weighting"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Pupils"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hasprimaryPupilEALSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary pupils in first 3 years of education within England"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 835)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 164)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 836)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 787)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hassecondaryPupilEALSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary pupils in first 3 years of education within England"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 837)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 177)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 838)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 787)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "expression": "@hasTotalEALSENDInclusion>0",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Total English as an additional language send inclusion factor"
+                            },
+
+                            {
+                              "type": "Table/RowColumn"
+
+                            },
+                            {
+                              "type": "Table/RowColumn"
+
+                            },
+                            {
+                              "type": "Table/RowColumn"
+
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 850)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..fundingLines[?(@.templateLineId == 762)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-4",
+              "groups": [
+                {
+                  "id": "sendInclusionmobilityTable",
+                  "type": "Table/Table",
+                  "title": "Mobility",
+                  "visibilityCondition": "@hasTotalMobilitySENDInclusion=true",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:40%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Rate"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Weighting"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Pupils"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hasPrimaryPupilMobilitySENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Primary pupils starting school on unusual entry dates (proportion above 6%)",
+                              "classname": "table-header-normal"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 839)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 181)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 61)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 840)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 789)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hassecondaryPupilMobilitySENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Secondary pupils starting school on unusual entry dates (proportion above 6%)"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 841)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 185)].value",
+                              "datastyle": {
+                                "numberFormat": "WeightingWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 98)].value",
+                              "datastyle": {
+                                "numberFormat": "TwoDPWithoutTrailingZeroes"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 842)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..calculations[?(@.templateCalculationId == 790)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Table/Row",
+                          "visibilityCondition": "@hasTotalMobilitySENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Table/RowColumn",
+                              "title": "Total mobility send inclusion factor"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn"
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "selector": "$..calculations[?(@.templateCalculationId == 851)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            },
+                            {
+                              "type": "Table/RowColumn",
+                              "enableVariance": true,
+                              "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                              "selector": "$..fundingLines[?(@.templateLineId == 763)].value",
+                              "datastyle": {
+                                "numberFormat": "GBCurrency"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Html/Div",
+              "classname": "govuk-!-margin-bottom-4",
+              "groups": [
+                {
+                  "id": "sendInclusionlumpSumTable",
+                  "type": "Table/Table",
+                  "title": "Lump sum",
+                  "visibilityCondition": "@hasLumpSumforSENDInclusion=true",
+                  "groups": [
+                    {
+                      "type": "Table/Columns",
+                      "groups": [
+                        {
+                          "type": "Table/Column",
+                          "title": "Description",
+                          "attributes": {
+                            "style": "width:60%"
+                          }
+                        },
+                        {
+                          "type": "Table/Column"
+                        },
+                        {
+                          "type": "Table/Column"
+                        },
+                        {
+                          "type": "Table/Column"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Sub-total",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        },
+                        {
+                          "type": "Table/Column",
+                          "title": "Part year sub-total",
+                          "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                          "useDefaultClasses": false,
+                          "classname": "govuk-table__header-loggedin govuk-table__header--numeric"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Table/Rows",
+                      "groups": [
+                        {
+                          "type": "Conditional/Condition",
+                          "expression": "@hasPrimaryLumpSumforSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Conditional/TrueOutput",
+                              "groups": [
+                                {
+                                  "type": "Table/Row",
+                                  "groups": [
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "Total primary lump sum"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "selector": "$..calculations[?(@.templateCalculationId == 844)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                                      "selector": "$..calculations[?(@.templateCalculationId == 791)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Conditional/Condition",
+                          "expression": "@hasSecondaryLumpSumforSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Conditional/TrueOutput",
+                              "groups": [
+                                {
+                                  "type": "Table/Row",
+                                  "groups": [
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "Total secondary lump sum"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "selector": "$..calculations[?(@.templateCalculationId == 846)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                                      "selector": "$..calculations[?(@.templateCalculationId == 792)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Conditional/Condition",
+                          "expression": "@hasLumpSumforSENDInclusion=true",
+                          "groups": [
+                            {
+                              "type": "Conditional/TrueOutput",
+                              "groups": [
+                                {
+                                  "type": "Table/Row",
+                                  "groups": [
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "title": "Total lump sum send inclusion factor",
+                                      "attributes": {
+                                        "style": "white-space: nowrap"
+                                      }
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn"
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "selector": "$..calculations[?(@.templateCalculationId == 852)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    },
+                                    {
+                                      "type": "Table/RowColumn",
+                                      "enableVariance": true,
+                                      "visibilityCondition": "@IsSecondYearInYearOpener=false&@InYearOpener=true",
+                                      "selector": "$..fundingLines[?(@.templateLineId == 764)].value",
+                                      "datastyle": {
+                                        "numberFormat": "GBCurrency"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "General/ExternalLink",
+                  "classname": "print-hide-links-text",
+                  "title": "More about send inclusion (opens in new tab)",
+                  "value": "@guidanceURL"
+                }
+              ]
+            },
+            {
+              "type": "Total/GrandTotal",
+              "visibilityCondition": "@totalSENDInclusion>0",
+              "enableVariance": true,
+              "title": "Total send inclusion",
+              "classname": "bottomTab-total",
+              "selector": "$..fundingLines[?(@.templateLineId == 758)].value",
+              "id": "total-send-inclusion",
+              "datastyle": {
+                "numberFormat": "GBCurrency"
+              }
+            }
+          ]
+        },
+        {
           "id": "high-needs",
           "type": "Tabs/Tab",
           "title": "High needs",
@@ -9257,6 +11243,190 @@
     {
       "name": "haspfiLoadingFundingIYOCondition",
       "expression": "@InYearOpener=true&@haspfiLoadingFundingIYO=true"
+    },
+    {
+      "name": "lumpsumSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 852)].value"
+    },
+    {
+      "name": "hasLumpSumforSENDInclusion",
+      "expression": "@lumpsumSENDInclusion>0"
+    },
+    {
+      "name": "primarylumpsumSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 844)].value"
+    },
+    {
+      "name": "hasPrimaryLumpSumforSENDInclusion",
+      "expression": "@primarylumpsumSENDInclusion>0"
+    },
+    {
+      "name": "secondarylumpsumSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 846)].value"
+    },
+    {
+      "name": "hasSecondaryLumpSumforSENDInclusion",
+      "expression": "@secondarylumpsumSENDInclusion>0"
+    },
+    {
+      "name": "totalMobilitySENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 851)].value"
+    },
+    {
+      "name": "hasTotalMobilitySENDInclusion",
+      "expression": "@totalMobilitySENDInclusion>0"
+    },
+    {
+      "name": "primaryPupilMobilitySENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 840)].value"
+    },
+    {
+      "name": "hasPrimaryPupilMobilitySENDInclusion",
+      "expression": "@primaryPupilMobilitySENDInclusion>0"
+    },
+    {
+      "name": "secondaryPupilMobilitySENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 842)].value"
+    },
+    {
+      "name": "hassecondaryPupilMobilitySENDInclusion",
+      "expression": "@secondaryPupilMobilitySENDInclusion>0"
+    },
+    {
+      "name": "totalEALforSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 850)].value"
+    },
+    {
+      "name": "hasTotalEALSENDInclusion",
+      "expression": "@totalEALforSENDInclusion>0"
+    },
+    {
+      "name": "primaryPupilEALSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 836)].value"
+    },
+    {
+      "name": "hasprimaryPupilEALSENDInclusion",
+      "expression": "@primaryPupilEALSENDInclusion>0"
+    },
+    {
+      "name": "secondaryPupilEALSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 838)].value"
+    },
+    {
+      "name": "hassecondaryPupilEALSENDInclusion",
+      "expression": "@secondaryPupilEALSENDInclusion>0"
+    },
+    {
+      "name": "totalLPAforSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 849)].value"
+    },
+    {
+      "name": "hastotalLPAforSENDInclusion",
+      "expression": "@totalLPAforSENDInclusion>0"
+    },
+    {
+      "name": "primaryPupilLPASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 832)].value"
+    },
+    {
+      "name": "hasprimaryPupilLPASENDInclusion",
+      "expression": "@primaryPupilLPASENDInclusion>0"
+    },
+    {
+      "name": "secondaryPupilLPASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 834)].value"
+    },
+    {
+      "name": "hassecondaryPupilLPASENDInclusion",
+      "expression": "@secondaryPupilLPASENDInclusion>0"
+    },
+    {
+      "name": "primaryIDACIbandASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 800)].value"
+    },
+    {
+      "name": "primaryIDACIbandBSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 802)].value"
+    },
+    {
+      "name": "primaryIDACIbandCSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 804)].value"
+    },
+    {
+      "name": "primaryIDACIbandDSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 806)].value"
+    },
+    {
+      "name": "primaryIDACIbandESENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 808)].value"
+    },
+    {
+      "name": "primaryIDACIbandFSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 810)].value"
+    },
+    {
+      "name": "primaryfreeSchoolMealASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 812)].value"
+    },
+    {
+      "name": "primaryPupilsSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 814)].value"
+    },
+    {
+      "name": "secondaryIDACIbandASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 816)].value"
+    },
+    {
+      "name": "secondaryIDACIbandBSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 818)].value"
+    },
+    {
+      "name": "secondaryIDACIbandCSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 820)].value"
+    },
+    {
+      "name": "secondaryIDACIbandDSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 822)].value"
+    },
+    {
+      "name": "secondaryIDACIbandESENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 824)].value"
+    },
+    {
+      "name": "secondaryIDACIbandFSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 826)].value"
+    },
+    {
+      "name": "secondaryfreeSchoolMealASENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 828)].value"
+    },
+    {
+      "name": "secondaryPupilsSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 830)].value"
+    },
+    {
+      "name": "deprivationSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 848)].value"
+    },
+    {
+      "name": "basicEntitlementSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 847)].value"
+    },
+    {
+      "name": "primaryPupilsBaicEntitlementSENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 794)].value"
+    },
+    {
+      "name": "Keystage3SENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 796)].value"
+    },
+    {
+      "name": "keystage4SENDInclusion",
+      "selector": "$..calculations[?(@.templateCalculationId == 798)].value"
+    },
+    {
+      "name": "totalSENDInclusion",
+      "selector": "$..fundingLines[?(@.templateLineId == 758)].value"
     }
   ]
 }

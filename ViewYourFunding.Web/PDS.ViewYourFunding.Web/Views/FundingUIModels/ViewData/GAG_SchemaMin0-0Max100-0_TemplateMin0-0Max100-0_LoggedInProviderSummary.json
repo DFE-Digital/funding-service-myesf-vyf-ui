@@ -186,6 +186,21 @@
               ]
             },
             {
+              "type": "Tabs/LinkWithValue",
+              "selector": "$..fundingLines[?(@.templateLineId == 758)].value",
+              "visibilityCondition": "@showSENDInclusion>0&@IsPost2627=true&@InYearOpener=false",
+              "datastyle": {
+                "numberFormat": "GBCurrency"
+              },
+              "groups": [
+                {
+                  "type": "General/StandardLink",
+                  "title": "Send inclusion",
+                  "value": "@loggedInProviderFundingBreakdownPathTabssend-inclusion"
+                }
+              ]
+            },
+            {
               "type": "Conditional/Condition",
               "expression": "@ReceivesHighNeedsFunding=true",
               "groups": [
@@ -357,6 +372,14 @@
     {
       "name": "IsPost2425",
       "expression": "@year1>2024"
+    },
+    {
+      "name": "IsPost2627",
+      "expression": "@year1>2026"
+    },
+    {
+      "name": "showSENDInclusion",
+      "selector": "$..fundingLines[?(@.templateLineId == 758)].value"
     }
   ]
 }
